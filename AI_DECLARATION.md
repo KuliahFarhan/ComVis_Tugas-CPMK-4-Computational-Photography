@@ -9,6 +9,7 @@ Catatan ini akan diperbarui selama pengerjaan tugas. Setiap penggunaan dicatat s
 | Codex (GPT-6) | Menyiapkan pipeline inpainting dan demo. | Kerjakan tahap 5 dan 6, termasuk commit terpisah. | `src/masks.py`, `src/pipeline.py`, `demo.py`, `scripts/download_weights.py`, dependensi dan dokumentasi. | AI mengintegrasikan metode pretrained, membuat validasi dan uji teknis sintetis; mahasiswa perlu mempelajari dan mampu menjelaskan kode. |
 | Codex (GPT-6) | Menyiapkan evaluasi dan reproduksi. | Kerjakan tahap 5 dan 6, termasuk commit terpisah. | `src/metrics.py`, `run_all.py`, dan dokumentasi evaluasi. | AI mengimplementasikan metrik dan pembuatan tabel serta gambar. Tidak ada analisis hasil atau data responden yang dibuat oleh AI. |
 | Codex (GPT-6) | Audit pipeline, pemilihan titik mask, dan aplikasi lokal. | Selesaikan tahapan sampai sebelum pembuatan PPT dan commit setiap progres. | `data/mask_positions.csv`, `scripts/preview_masks.py`, perubahan pada mask dan waktu, serta `app.py`. | AI meninjau posisi mask dan membangun antarmuka yang memanggil pipeline; mahasiswa tetap perlu meninjau kasus dan memahami kode. |
+| Codex (GPT-6) | Menjalankan eksperimen, pemeriksaan silang, dan menyiapkan survei kosong. | Lanjutkan delapan tahap hingga sebelum PPT. | Hasil `results/`, `scripts/verify_results.py`, skrip dan instruksi survei, serta lembar kerja analisis. | AI tidak membuat jawaban responden atau menuliskan analisis kegagalan dan perbandingan hipotesis dengan hasil. |
 
 ## Contoh saran AI yang salah atau kurang tepat
 

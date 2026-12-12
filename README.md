@@ -52,10 +52,10 @@ Foto diperkecil menjadi 512 × 512, lalu setiap foto diproses dengan mask perseg
 
 PSNR, SSIM dan LPIPS dihitung untuk seluruh gambar dan crop persegi mask. Metrik seluruh gambar dipengaruhi piksel di luar mask yang tetap sama, jadi hasil regional juga harus dilihat. Setiap metode diberi dua warm-up sintetis sebelum pengukuran. Waktu utama adalah median tiga kali inference dan mencakup transfer tensor terkait, tidak termasuk pemuatan model, metrik, atau penyimpanan. Telea menggunakan CPU sementara model deep dapat menggunakan GPU; perbedaan ini dicatat dan perlu dipertimbangkan saat membandingkan waktu. Hasil waktu bergantung pada perangkat dan beban sistem. Waktu ablation dicatat satu kali per radius dan diperlakukan sebagai pengukuran eksploratif.
 
-Hasil survei responden, pemilihan tiga kasus gagal, dan interpretasi hasil dilakukan terpisah setelah eksperimen; `run_all.py` tidak membuat data responden atau analisis tersebut.
+Hasil survei responden, pemilihan tiga kasus gagal, dan interpretasi hasil dilakukan terpisah setelah eksperimen; `run_all.py` tidak membuat data responden atau analisis tersebut. Panduan survei ada di `SURVEI.md` dan lembar kerja analisis mandiri di `CATATAN_ANALISIS.md`. Pemeriksaan silang hasil dapat dijalankan dengan `python scripts/verify_results.py`.
 
 ## Data awal
 
 Terdapat 14 foto utama dan 14 frame pendamping, termasuk tambahan tekstur kerikil, karpet, dan kain bermotif. File di `data/raw/` disalin tanpa mengubah isinya; nama file menggunakan nomor pasangan, subjek, dan jenis (`foto` atau `pendamping`). Identitas serta integritas file dapat diperiksa melalui manifest. Metadata EXIF tetap berada di file asli, termasuk informasi lokasi apabila tersedia; akses ke data perlu dikelola sesuai kebutuhan pengumpulan tugas.
 
-Posisi mask, pemilihan final kasus bertekstur, dan kasus mask besar yang memotong struktur masih perlu ditentukan. Foto yang menampilkan orang lain akan digunakan dengan izin; pernyataan izin akan dilengkapi bila relevan.
+Posisi mask tercatat dalam `data/mask_positions.csv` dan pratinjaunya ada di `results/mask_review.jpg`. Kasus kerikil dan kain bermotif digunakan sebagai kandidat tekstur; mask besar pada foto pintu memotong kusen. Foto yang menampilkan orang lain akan digunakan dengan izin; pernyataan izin akan dilengkapi bila relevan.

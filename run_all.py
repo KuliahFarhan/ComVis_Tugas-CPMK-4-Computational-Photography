@@ -24,7 +24,7 @@ METHODS = ("telea", "lama", "mat")
 def write_csv(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(file, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -112,6 +112,8 @@ def main():
             group = [r for r in rows if r["ratio_target"] == ratio and r["method"] == method]
             summaries.append({"ratio": ratio, "method": method, "n": len(group), **{k: float(np.mean([r[k] for r in group])) for k in keys}})
     write_csv(output / "tables" / "metrics_summary.csv", summaries)
+    from scripts.make_trends import make_trends
+    make_trends(output)
     # Ablation menggunakan foto pertama dan mask 25% yang tetap.
     with Image.open(files[0]) as im:
         reference = np.asarray(ImageOps.exif_transpose(im).convert("RGB").resize((512, 512), Image.Resampling.LANCZOS))
@@ -132,6 +134,10 @@ def main():
     plt.close(fig)
     info = {"seed": 42, "input_size": [512, 512], "platform": platform.platform(), "torch": torch.__version__, "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None, "device": args.device, "timing": "median tiga inference setelah dua warm-up per metode; termasuk transfer tensor dan konversi output; tidak termasuk loading model, metrik dan penyimpanan", "lpips": "AlexNet; crop persegi mask untuk regional", "note": "Waktu proses bergantung pada perangkat dan beban sistem."}
     (output / "tables" / "environment.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
+    if args.limit is None and output.resolve() == (ROOT / "results").resolve():
+        from scripts import prepare_survey, preview_masks
+        preview_masks.main()
+        prepare_survey.main()
 
 
 if __name__ == "__main__":
