@@ -13,5 +13,6 @@
 - Menyiapkan evaluasi PSNR, SSIM, dan LPIPS beserta `run_all.py`, grid, zoom, dan grafik ablation. Pada uji metrik sintetis, gambar identik menghasilkan SSIM 1 dan LPIPS 0. Uji alur dengan satu gambar sintetis menghasilkan 9 prediksi dan 5 variasi radius; tidak disimpan sebagai hasil eksperimen personal. Bobot AlexNet untuk LPIPS diunduh pada penggunaan pertama.
 - Berikutnya: tentukan dan periksa posisi mask pada data personal, termasuk dua kasus bertekstur dan satu kasus struktur; setelah itu jalankan eksperimen utama dan analisis mandiri.
 - Audit posisi awal menemukan pusat mask bergeser antar rasio dan sebagian mask tekstur tidak berada pada area yang dimaksud. Posisi diperbaiki menjadi pusat tetap per foto dalam `data/mask_positions.csv`, dan skrip pratinjau ditambahkan. Kasus kain pada dua foto awal berasal dari alas yang sama; mahasiswa bersedia menambahkan dua pasangan tekstur yang lebih jelas. Satu warm-up sintetis per metode ditambahkan sebelum pengukuran waktu.
+- Menyiapkan aplikasi Streamlit lokal yang memanggil pipeline yang sama dengan CLI. Uji browser menggunakan gambar sintetis memeriksa unggah gambar, mask persegi, proses ketiga metode, dan tersedianya tiga tombol unduh. Pengujian ini bukan eksperimen data personal.
 
 Catat perkembangan berikutnya secara berkala, termasuk progres minggu 16 sesuai rubrik.

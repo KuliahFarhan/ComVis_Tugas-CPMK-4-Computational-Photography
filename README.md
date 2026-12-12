@@ -35,11 +35,14 @@ Skrip mengunduh bobot LaMa dan MAT dari rilis IOPaint, memeriksa checksum, dan m
 python demo.py --image gambar.jpg --mask mask.png --method telea --radius 3 --output hasil.png
 python demo.py --image gambar.jpg --mask mask.png --method lama --device auto --output hasil_lama.png
 python demo.py --image gambar.jpg --mask mask.png --method mat --device auto --output hasil_mat.png
+streamlit run app.py --server.address 127.0.0.1
 ```
 
 Mask harus berukuran sama dengan gambar dan biner: hitam (0) untuk area diketahui, putih (255) untuk area yang diisi. Demo mengubah ukuran gambar dan mask menjadi 512 × 512; gambar nonpersegi mengalami perubahan rasio aspek. Output berukuran 512 × 512. Pilihan `--device` adalah `auto`, `cpu`, atau `cuda`; Telea selalu memakai CPU. Waktu yang ditampilkan tidak termasuk pemuatan bobot.
 
 Pustaka MAT dalam IOPaint biasanya memuat banyak model lain saat impor; pipeline memuat submodul MAT sebagai namespace agar dependensi model lain tidak ikut diperlukan. Bobot pretrained tidak dilatih ulang pada proyek ini.
+
+Di aplikasi Streamlit, unggah gambar dan buat mask persegi atau unggah mask biner. Pilih metode, atur radius Telea, lalu tekan tombol proses. Hasil dan zoom dapat ditinjau serta diunduh. Centang pilihan foto utuh hanya apabila gambar masukan memang ground truth; metrik regional saat ini mendukung mask persegi padat. Aplikasi dan CLI menggunakan pipeline yang sama.
 
 ## Eksperimen dan metrik
 
