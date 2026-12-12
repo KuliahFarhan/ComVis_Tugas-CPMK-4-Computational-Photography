@@ -5,9 +5,6 @@ import json
 from pathlib import Path
 import platform
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image, ImageOps, ImageDraw
 import torch
@@ -114,24 +111,8 @@ def main():
     write_csv(output / "tables" / "metrics_summary.csv", summaries)
     from scripts.make_trends import make_trends
     make_trends(output)
-    # Ablation menggunakan foto pertama dan mask 25% yang tetap.
-    with Image.open(files[0]) as im:
-        reference = np.asarray(ImageOps.exif_transpose(im).convert("RGB").resize((512, 512), Image.Resampling.LANCZOS))
-    mask = square_mask(512, 512, 0.25, center=positions[files[0].name[:2]])
-    ablation = []
-    for radius in (1, 3, 5, 7, 9):
-        prediction, seconds = models["telea"].run(reference, mask, radius)
-        Image.fromarray(prediction).save(output / "ablation" / f"radius_{radius}.png")
-        ablation.append({"image": files[0].name, "ratio": 0.25, "radius": radius, "seconds": seconds, **evaluator.evaluate(reference, prediction, mask)})
-    write_csv(output / "tables" / "ablation.csv", ablation)
-    fig, axes = plt.subplots(1, 3, figsize=(12, 3.5))
-    for ax, metric in zip(axes, ("psnr_mask", "ssim_mask", "lpips_mask")):
-        ax.plot([r["radius"] for r in ablation], [r[metric] for r in ablation], marker="o")
-        ax.set_xlabel("Radius (piksel)")
-        ax.set_ylabel(metric)
-    fig.tight_layout()
-    fig.savefig(output / "ablation" / "metrics.png", dpi=150)
-    plt.close(fig)
+    from src.ablation import run_ablation
+    run_ablation(files, positions, output, models["telea"], evaluator)
     info = {"seed": 42, "input_size": [512, 512], "platform": platform.platform(), "torch": torch.__version__, "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None, "device": args.device, "timing": "median tiga inference setelah dua warm-up per metode; termasuk transfer tensor dan konversi output; tidak termasuk loading model, metrik dan penyimpanan", "lpips": "AlexNet; crop persegi mask untuk regional", "note": "Waktu proses bergantung pada perangkat dan beban sistem."}
     (output / "tables" / "environment.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
     if args.limit is None and output.resolve() == (ROOT / "results").resolve():

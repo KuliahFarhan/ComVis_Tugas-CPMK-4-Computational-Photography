@@ -18,5 +18,7 @@
 - Pilot pada foto 05, 07, dan 08 berhasil untuk tiga rasio dan tiga metode. Satu proses LaMa awal terukur jauh lebih lama meski sudah warm-up, sehingga konfigurasi utama diubah menjadi dua warm-up dan median tiga inference; ketiga nilai mentah juga dicatat. Pilot sebelumnya tidak dianggap sebagai hasil eksperimen utama.
 - Setup dependensi di environment Python 3.11 terpisah berhasil untuk impor PyTorch CUDA, OpenCV, Streamlit dan LPIPS. Uji pertama menggunakan `/tmp` dihentikan karena kapasitas sementara hampir penuh; environment uji dipindahkan ke penyimpanan WSL.
 - Eksperimen utama pada 14 foto, tiga rasio, dan tiga metode selesai menghasilkan 126 kombinasi. Pemeriksaan silang mengecek kelengkapan, mask, piksel di luar mask, PSNR, SSIM, dan median waktu. LPIPS dihitung ulang pada tiga hasil foto kerikil dengan mask 25% dan cocok. Penilaian subjektif dan analisis kasus gagal masih menunggu responden dan mahasiswa.
+- Setup ulang pada environment Python 3.11 terpisah diuji dengan satu foto dan sembilan kombinasi metode-mask: kesembilan file prediksi identik dan metrik cocok dalam toleransi 1e-5. Ini bukan uji ulang seluruh 14 foto.
+- Ablation Telea diperluas ke 14 foto untuk lima nilai radius pada mask 25% (70 kombinasi). Nilai metrik radius 3 pada 14 foto cocok dengan hasil Telea utama pada rasio yang sama. Grafik memperlihatkan rata-rata; interpretasi harus ditulis mahasiswa.
 
 Catat perkembangan berikutnya secara berkala, termasuk progres minggu 16 sesuai rubrik.
