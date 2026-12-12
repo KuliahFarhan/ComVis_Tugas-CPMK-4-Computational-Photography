@@ -4,6 +4,8 @@ Setelah eksperimen utama selesai, jalankan `python scripts/prepare_survey.py`. S
 
 Kesembilan kasus dipilih secara sengaja untuk mencakup variasi gambar, ukuran mask, dan hasil visual; kasus tidak dipilih secara acak dari seluruh dataset. Karena itu, jumlah suara menjelaskan preferensi responden pada sembilan kasus ini, bukan estimasi yang mewakili seluruh foto. Setiap ukuran mask (10%, 25%, 40%) muncul pada tiga kasus. Keseimbangan posisi dihitung untuk keseluruhan kasus, bukan dijamin pada setiap ukuran mask.
 
+Kasus 2 dan 9 menggunakan foto kerikil yang sama dengan luas mask berbeda. Karena itu, sembilan kasus survei terdiri dari delapan foto berbeda; setiap kasus tetap dinilai sebagai pertanyaan terpisah.
+
 ## Instruksi untuk responden
 
 Untuk setiap kasus, lihat area hitam pada gambar input, kemudian pilih satu hasil (A, B, atau C) yang menurut Anda paling realistis dan menyatu dengan bagian di sekitarnya. Jawab berdasarkan tampilan gambar; Anda tidak perlu mengetahui nama metodenya.

@@ -27,6 +27,7 @@
 - Atas permintaan berikutnya, kasus 1 dan 3 diganti lagi menjadi foto kursi dan kain bermotif dengan mask 10%; empat kasus lainnya tetap. Jumlah kasus untuk setiap rasio mask dalam survei tidak lagi sama, dan keterbatasan ini dicatat di `SURVEI.md`.
 - Mahasiswa meminta agar kasus 3 dikembalikan ke gambar sebelumnya, yaitu notebook/pulpen dengan mask 40%. Lima kasus lainnya tetap. Dengan perubahan ini, masing-masing rasio mask muncul dua kali dalam survei.
 - Atas permintaan mahasiswa, tiga kasus ditambahkan: gelas dengan mask 10%, kain bermotif dengan mask 25%, dan karpet dengan mask 40%. Survei menjadi sembilan kasus dengan tiga kasus per rasio; enam kasus sebelumnya dipertahankan. Setiap metode tampil tiga kali pada tiap posisi A/B/C secara keseluruhan.
+- Mahasiswa meminta kasus 7 dan 9 diganti. Kasus 7 menggunakan foto dompet dengan mask 10%, dan kasus 9 menggunakan foto kerikil dengan mask 40%. Foto kerikil juga dipakai pada kasus 2 dengan mask 25%; keduanya bukan foto yang berbeda. Tujuh kasus lain serta pemetaan posisi metode tetap.
 - Ablation Telea diperluas ke 14 foto untuk lima nilai radius pada mask 25% (70 kombinasi). Nilai metrik radius 3 pada 14 foto cocok dengan hasil Telea utama pada rasio yang sama. Grafik memperlihatkan rata-rata; interpretasi harus ditulis mahasiswa.
 - Aplikasi diperluas agar foto acuan dapat diunggah terpisah untuk metrik; tanpa acuan, pemrosesan tetap dapat dijalankan. Aplikasi memperingatkan jika acuan dan input berbeda di luar mask.
 
