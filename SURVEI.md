@@ -6,7 +6,26 @@ Setelah eksperimen utama selesai, jalankan `python scripts/prepare_survey.py`. S
 
 Untuk setiap kasus, lihat area hitam pada gambar input, kemudian pilih satu hasil (A, B, atau C) yang menurut Anda paling realistis dan menyatu dengan bagian di sekitarnya. Jawab berdasarkan tampilan gambar; Anda tidak perlu mengetahui nama metodenya.
 
+## Membuat Google Form secara manual
+
+Judul yang bisa digunakan: **Penilaian Hasil Image Inpainting — Visi Komputer**. Pada deskripsi, salin instruksi untuk responden di atas. Ekstrak `untuk_responden.zip`, kemudian untuk setiap baris berikut tambahkan gambarnya dan sebuah pertanyaan pilihan ganda wajib dengan pilihan **A**, **B**, dan **C**.
+
+| Pertanyaan | Gambar | Teks pertanyaan |
+|---|---|---|
+| Kasus 1 | `kasus_01.png` | Hasil mana yang paling realistis pada kasus 1? |
+| Kasus 2 | `kasus_02.png` | Hasil mana yang paling realistis pada kasus 2? |
+| Kasus 3 | `kasus_03.png` | Hasil mana yang paling realistis pada kasus 3? |
+| Kasus 4 | `kasus_04.png` | Hasil mana yang paling realistis pada kasus 4? |
+| Kasus 5 | `kasus_05.png` | Hasil mana yang paling realistis pada kasus 5? |
+| Kasus 6 | `kasus_06.png` | Hasil mana yang paling realistis pada kasus 6? |
+
+Jangan aktifkan pengacakan urutan pertanyaan atau pilihan, karena gambar, nomor kasus, dan label A/B/C harus tetap berpasangan. Tidak perlu meminta nama atau alamat email; periksa pengaturan formulir agar pengumpulan email tidak aktif. Periksa pratinjau formulir untuk memastikan setiap gambar terlihat cukup jelas sebelum dibagikan.
+
+## Pencatatan jawaban
+
 Minta minimal lima orang yang benar-benar menilai. Gunakan ID anonim seperti R01, R02, dan seterusnya. Setiap responden memberikan satu pilihan A/B/C untuk masing-masing dari enam kasus. Catat jawaban sebenarnya di salinan `template_jawaban.csv`; jangan mengisi jawaban perkiraan.
+
+Jika tidak meminta ID dalam formulir, berikan ID anonim berdasarkan urutan baris jawaban saat memindahkan hasilnya ke template. Pertahankan satu baris per respons dan jangan memasukkan data uji coba sendiri sebagai jawaban responden.
 
 Bagikan `untuk_responden.zip`, yang hanya berisi enam gambar dan petunjuk, atau bagikan gambar beserta instruksi secara terpisah. **Jangan bagikan `kunci_jangan_bagikan.csv` sebelum penilaian selesai** karena berisi pemetaan label ke metode. Setelah semua jawaban terkumpul, gunakan kunci untuk menghitung jumlah suara per metode; jelaskan juga jumlah responden dan kasus. Karena setiap responden memberi enam suara, total suara adalah enam kali jumlah responden lengkap.
 
