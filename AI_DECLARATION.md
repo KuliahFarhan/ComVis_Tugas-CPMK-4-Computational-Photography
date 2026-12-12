@@ -5,7 +5,8 @@ Catatan ini akan diperbarui selama pengerjaan tugas. Setiap penggunaan dicatat s
 | Alat | Tujuan | Prompt utama | Bagian dari AI | Yang diubah dan alasan |
 |---|---|---|---|---|
 | Codex (GPT-6) | Memahami instruksi, menyiapkan struktur awal repo, dan merapikan hipotesis yang diberikan mahasiswa. | Memahami tugas dalam repo; menyiapkan tahap 1; memilih kandidat model; merapikan hipotesis ke Markdown. | `README.md`, `.gitignore`, struktur awal repo, serta perapian dan penjelasan pengujian di `HIPOTESIS.md`. | Hipotesis H1–H5 dan prediksi diberikan oleh mahasiswa. AI merapikan format, memperjelas bahwa hasil masih prediksi, serta menambahkan penjelasan evaluasi dan pencatatan perangkat. |
+| Codex (GPT-6) | Memeriksa dan mengatur data awal, serta mencatat proses. | Memeriksa foto personal; merapikan nama file, membuat manifest dan menyimpan foto di repo. | `data/manifest.csv`, penamaan salinan di `data/raw/`, pembaruan `README.md`, dan `LOGBOOK.md`. | Foto berasal dari mahasiswa; file disalin tanpa mengubah isi. Metadata dan hash dibaca dari file untuk membantu pemeriksaan. |
 
 ## Contoh saran AI yang salah atau kurang tepat
 
-Belum ada contoh yang didokumentasikan. Bagian ini harus dilengkapi dengan contoh nyata, cara mendeteksinya, dan perbaikannya selama pengerjaan.
+Dalam percakapan awal, AI menyatakan bahwa foto di kafe termasuk lingkungan pribadi. Setelah instruksi tugas diperiksa kembali, rumusan itu terlalu pasti: instruksi menyebut kampus ITS dan/atau lingkungan pribadi, tanpa menyebut kafe secara eksplisit. AI kemudian mengoreksi jawabannya dengan menyarankan konfirmasi ke dosen atau menggunakan foto rumah/kampus sebagai tambahan. Kelayakan lokasi kafe tetap perlu dipastikan bila ada keraguan.

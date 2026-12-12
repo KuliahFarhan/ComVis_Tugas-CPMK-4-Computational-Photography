@@ -6,13 +6,18 @@ Tiga digit terakhir NRP adalah 018: D1 genap menentukan Track I (inpainting), D2
 
 ## Status
 
-Repositori masih dalam tahap persiapan. Implementasi, dataset, eksperimen, dan petunjuk menjalankan pipeline belum tersedia.
+Repositori masih dalam tahap persiapan. Data awal dan hipotesis telah dicatat; implementasi, eksperimen, dan petunjuk menjalankan pipeline belum tersedia.
 
 ## Struktur awal
 
 - `data/raw/`: tempat foto asli dan frame pendamping NRP.
+- `data/manifest.csv`: pasangan foto, metadata EXIF terpilih, nama file asal, dan SHA-256.
 - `src/`: kode pipeline dan metode.
 - `scripts/`: skrip pendukung.
 - `results/`: hasil eksperimen dan visualisasi.
 
-Foto yang menampilkan orang lain akan digunakan dengan izin; pernyataan izin akan dilengkapi setelah pengumpulan data.
+## Data awal
+
+Terdapat 11 foto utama dan 11 frame pendamping. File di `data/raw/` disalin tanpa mengubah isinya; nama file menggunakan nomor pasangan, subjek, dan jenis (`foto` atau `pendamping`). Identitas serta integritas file dapat diperiksa melalui manifest. Metadata EXIF tetap berada di file asli, termasuk informasi lokasi apabila tersedia; akses ke data perlu dikelola sesuai kebutuhan pengumpulan tugas.
+
+Posisi mask, pemilihan final kasus bertekstur, dan kasus mask besar yang memotong struktur masih perlu ditentukan. Foto yang menampilkan orang lain akan digunakan dengan izin; pernyataan izin akan dilengkapi bila relevan.

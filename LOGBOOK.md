@@ -1,0 +1,13 @@
+# Logbook
+
+## 12 Desember 2026
+
+- Menelaah instruksi tugas dan menghitung penugasan NRP: Telea, LaMa, model deep kedua, dan mask persegi 10%, 25%, 40%.
+- Menyiapkan struktur awal repositori dan mencatat hipotesis sebelum eksperimen utama. MAT Places 512 menjadi kandidat model kedua yang masih perlu diuji pada perangkat.
+- Mengumpulkan 11 foto utama dan 11 frame pendamping dari mahasiswa. Foto dompet diganti mahasiswa untuk menyembunyikan informasi identitas pada kartu.
+- Memeriksa pasangan secara visual dan membaca metadata kamera serta tanggal pada seluruh berkas. Semua file memiliki metadata GPS; tidak ada koordinat yang disalin ke manifest. Keberadaan EXIF tidak membuktikan seluruh metadata asli utuh.
+- Menyalin file tanpa mengubah isi ke `data/raw/`; SHA-256 setiap salinan cocok dengan sumber. Membuat `data/manifest.csv` untuk mencatat pasangan, metadata terpilih, dan hash.
+- Pemeriksaan awal: beberapa foto memiliki struktur yang dapat dijadikan kandidat mask besar; posisi mask belum dibuat. Kandidat tekstur pada kain dan meja perlu ditinjau saat menentukan mask; tambahan foto dengan tekstur lebih jelas dapat memperkuat dataset. Sebagian tahun pada kertas pendamping foto charger tertutup jari.
+- Keputusan berikutnya: tentukan kasus dan lokasi mask, periksa apakah dua kasus tekstur memadai, dan uji kompatibilitas model. Belum ada eksperimen atau hasil metrik.
+
+Catat perkembangan berikutnya secara berkala, termasuk progres minggu 16 sesuai rubrik.

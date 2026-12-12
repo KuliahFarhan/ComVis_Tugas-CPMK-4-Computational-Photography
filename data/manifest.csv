@@ -1,0 +1,23 @@
+id,subjek,jenis,path_rel_data,nama_file_asal,lebar_px,tinggi_px,merek_kamera,model_kamera,waktu_asli_exif,ukuran_byte,sha256
+01,ac,foto,raw/01_ac_foto.jpg,foto ac.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:22:40,6469410,fe039561deb943449b4b141e5eb04362ab43931f93ebefa32d70ca948908c26b
+01,ac,pendamping,raw/01_ac_pendamping.jpg,frame pendamping foto ac.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:22:59,6956862,8816284308f3a04fafadf69745c3356e36be805fa549b0a65ba9493088e39cfa
+02,dompet,foto,raw/02_dompet_foto.jpg,foto dompet.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:48:28,5684379,d3b0920e2fd3aae1fc856e72e2dd5fa9a584095ec33dbecedcd84ca9abe16b11
+02,dompet,pendamping,raw/02_dompet_pendamping.jpg,frame pendamping foto dompet.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:48:34,5265142,6138c1091dd848be62f2f84906bbed8bb866a06acce6566fa9ffa046e25795ea
+03,gayung,foto,raw/03_gayung_foto.jpg,foto gayung.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:32:42,5840233,8cabff201b219c5c1d000888bec9db19974757150b2f64064906d9891d05dcc5
+03,gayung,pendamping,raw/03_gayung_pendamping.jpg,frame pendamping foto gayung.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:32:48,5689586,6bda3881d58be26b6cc648539115fc0186365872d4ba5b38b6838c86f2b2b167
+04,gelas,foto,raw/04_gelas_foto.jpg,foto gelas.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:15:21,6405687,e66b7c50fefc7da6d948e9162145124390359005768b66a2bb30d25bf0e8146c
+04,gelas,pendamping,raw/04_gelas_pendamping.jpg,frame pendamping foto gelas.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:15:27,6513151,7f57a2fbb4e8733f564c53b4bf3065ae1b6a5e7028d32648a052991034c0081f
+05,charger_notebook,foto,raw/05_charger_notebook_foto.jpg,foto kepala charger + notebook.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:35:36,6633538,bc0615cdb97b5c6ec0e42ae5620c7b20f44c4863de0b6d09e12ad5c7dbd626cc
+05,charger_notebook,pendamping,raw/05_charger_notebook_pendamping.jpg,frame pendamping foto kepala charger + notebook.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:35:42,6324817,e1868598a991b1aecc7087d8b05e05d6c44ea84915b89f7665e17b2a0fe4f8c2
+06,kursi,foto,raw/06_kursi_foto.jpg,foto kursi.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:30:14,3754947,adb583bd2bd6547854568289b1c2e0748218c4cc33e96a3d6bb01c87fdcec381
+06,kursi,pendamping,raw/06_kursi_pendamping.jpg,frame pendamping foto kursi.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:30:21,5749074,9e05fdde93a5851ac826edf38aa24324797ac4d3f255eabb6cad45937fb00fea
+07,notebook_pulpen,foto,raw/07_notebook_pulpen_foto.jpg,foto notebook + pulpen.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:23:46,8448350,0e61d1703ca49335029bb75e0938f6d2295ee44ddbb12e052afdfda6d1ab418a
+07,notebook_pulpen,pendamping,raw/07_notebook_pulpen_pendamping.jpg,frame pendamping foto notebook + pulpen.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:23:53,7285144,96d7fe31bcb091ac0ded4f7b27dd3caef4dad5cb836341169ae7c56e2ddceca9
+08,pintu,foto,raw/08_pintu_foto.jpg,foto pintu.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:31:28,5446961,55ad18f7aaa6425df857929a4cc9009216b682bd739011c61df709df84efbaf9
+08,pintu,pendamping,raw/08_pintu_pendamping.jpg,frame pendamping foto pintu.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:31:37,5207253,2f08d50543caba8afb2e4018ecae7d0f365f1346df6913537e7051b987098f56
+09,sabun,foto,raw/09_sabun_foto.jpg,foto sabun.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:33:07,5746457,a32d55bba4418eb4846353cd91eb9193c352a3cdb292cd00b301d612fb57781a
+09,sabun,pendamping,raw/09_sabun_pendamping.jpg,frame pendamping foto sabun.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:33:15,6790114,8c28d5eab48c4719a981f03f4b15a0ab91297d556144ba3ab1498b765fbaf33b
+10,tas,foto,raw/10_tas_foto.jpg,foto tas.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:24:57,4793658,bd91e0668f8b265aafc819d1970ee2203e6b0ff4f9a59db443d7acd97ed39030
+10,tas,pendamping,raw/10_tas_pendamping.jpg,frame pendamping foto tas.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:25:06,4421986,971f13cd83a7eb0b694d791dfbb049c27cac1da86f4ae16fe93a3869dc744245
+11,tumbler_notebook,foto,raw/11_tumbler_notebook_foto.jpg,foto tumbler + notebook.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:28:46,6805253,9caa7361a1f728aff6d7a38171aca8acff56b599ec4ed3c2c09d7076cd423cff
+11,tumbler_notebook,pendamping,raw/11_tumbler_notebook_pendamping.jpg,frame pendamping tumbler + notebook.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:28:57,6876749,472f5fd2ce63fc038d53b1e07d844cec08b6a8a47d9b140f278975bf33c4a7a8
