@@ -43,6 +43,7 @@ def main():
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data/raw")
     parser.add_argument("--limit", type=int, help="Batasi jumlah foto untuk uji teknis, bukan eksperimen utama")
+    parser.add_argument("--positions", type=Path, default=ROOT / "data/mask_positions.csv")
     parser.add_argument("--output", type=Path, default=ROOT / "results")
     args = parser.parse_args()
     files = sorted(args.data_dir.glob("*_foto.jpg"))
@@ -54,6 +55,15 @@ def main():
         raise SystemExit("Minimal 10 foto utama dibutuhkan di data/raw/")
     if not files:
         raise SystemExit("Tidak ada foto *_foto.jpg")
+    if args.limit is not None and args.output.resolve() == (ROOT / "results").resolve():
+        parser.error("Uji --limit harus memakai --output terpisah dari results/")
+    with args.positions.open(encoding="utf-8", newline="") as file:
+        positions = {r["id"]: (float(r["center_x"]), float(r["center_y"])) for r in csv.DictReader(file)}
+    for path in files:
+        if path.name[:2] not in positions:
+            raise ValueError(f"Posisi mask belum tersedia untuk {path.name}")
+        for ratio in RATIOS:
+            square_mask(512, 512, ratio, center=positions[path.name[:2]])
     output = args.output
     for folder in ("predictions", "masks", "figures", "tables", "ablation"):
         (output / folder).mkdir(parents=True, exist_ok=True)
@@ -61,12 +71,17 @@ def main():
     models = {name: Inpainter(name, args.device, seed=42) for name in METHODS}
     eval_device = models["lama"].device
     evaluator = Evaluator(eval_device)
+    # Jalankan warm-up seragam agar inisialisasi CUDA tidak masuk waktu citra pertama.
+    warm_image = np.full((512, 512, 3), 127, dtype=np.uint8)
+    warm_mask = square_mask(512, 512, .25, center=(.5, .5))
+    for model in models.values():
+        model.run(warm_image, warm_mask)
     rows = []
     for path in files:
         with Image.open(path) as im:
             reference = np.asarray(ImageOps.exif_transpose(im).convert("RGB").resize((512, 512), Image.Resampling.LANCZOS))
         for ratio in RATIOS:
-            mask = square_mask(512, 512, ratio, seed=42 + int(path.name[:2]))
+            mask = square_mask(512, 512, ratio, center=positions[path.name[:2]])
             name = f"{path.stem}_{int(ratio*100):02d}"
             Image.fromarray(mask).save(output / "masks" / f"{name}.png")
             masked = reference.copy()
@@ -97,7 +112,7 @@ def main():
     # Ablation menggunakan foto pertama dan mask 25% yang tetap.
     with Image.open(files[0]) as im:
         reference = np.asarray(ImageOps.exif_transpose(im).convert("RGB").resize((512, 512), Image.Resampling.LANCZOS))
-    mask = square_mask(512, 512, 0.25, seed=42 + int(files[0].name[:2]))
+    mask = square_mask(512, 512, 0.25, center=positions[files[0].name[:2]])
     ablation = []
     for radius in (1, 3, 5, 7, 9):
         prediction, seconds = models["telea"].run(reference, mask, radius)
