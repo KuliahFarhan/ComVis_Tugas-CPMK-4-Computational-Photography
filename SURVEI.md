@@ -2,7 +2,7 @@
 
 Setelah eksperimen utama selesai, jalankan `python scripts/prepare_survey.py`. Skrip membuat enam gambar kasus di `results/survey/`. Setiap kasus menampilkan input dan tiga hasil berlabel A, B, C. Enam kemungkinan urutan metode diacak secara deterministik dan digunakan masing-masing satu kali, sehingga setiap metode muncul dua kali pada tiap posisi.
 
-Keenam kasus dipilih secara sengaja untuk mencakup variasi gambar, ukuran mask, dan hasil visual; kasus tidak dipilih secara acak dari seluruh dataset. Karena itu, jumlah suara menjelaskan preferensi responden pada enam kasus ini, bukan estimasi yang mewakili seluruh foto. Survei mencakup tiga kasus mask 10%, dua kasus mask 25%, dan satu kasus mask 40%.
+Keenam kasus dipilih secara sengaja untuk mencakup variasi gambar, ukuran mask, dan hasil visual; kasus tidak dipilih secara acak dari seluruh dataset. Karena itu, jumlah suara menjelaskan preferensi responden pada enam kasus ini, bukan estimasi yang mewakili seluruh foto. Setiap ukuran mask (10%, 25%, 40%) muncul pada dua kasus.
 
 ## Instruksi untuk responden
 

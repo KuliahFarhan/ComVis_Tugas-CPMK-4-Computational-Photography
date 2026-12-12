@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
-CASES = [("06", 10), ("12", 25), ("14", 10), ("08", 40), ("10", 25), ("11", 10)]
+CASES = [("06", 10), ("12", 25), ("07", 40), ("08", 40), ("10", 25), ("11", 10)]
 
 
 def main():
