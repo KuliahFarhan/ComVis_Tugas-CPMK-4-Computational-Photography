@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
@@ -38,15 +38,16 @@ def main():
         masked = ref.copy()
         masked[mask > 0] = 0
         methods = orders[index - 1]
-        canvas = Image.new("RGB", (4 * 300, 330), "white")
+        canvas = Image.new("RGB", (4 * 300, 364), "white")
         draw = ImageDraw.Draw(canvas)
-        canvas.paste(Image.fromarray(masked).resize((300, 300)), (0, 30))
-        draw.text((8, 8), "Input", fill="black")
+        font = ImageFont.load_default(size=44)
+        canvas.paste(Image.fromarray(masked).resize((300, 300)), (0, 64))
+        draw.text((150, 32), "Input", fill="black", font=font, anchor="mm")
         for j, method in enumerate(methods):
             label = "ABC"[j]
-            draw.text(((j + 1) * 300 + 8, 8), label, fill="black")
+            draw.text(((j + 1) * 300 + 150, 32), label, fill="black", font=font, anchor="mm")
             with Image.open(RESULTS / "predictions" / f"{stem}_{method}.png") as image:
-                canvas.paste(image.convert("RGB").resize((300, 300)), ((j + 1) * 300, 30))
+                canvas.paste(image.convert("RGB").resize((300, 300)), ((j + 1) * 300, 64))
             key.append({"kasus": index, "label": label, "metode": method, "foto": photos[0].name, "rasio": ratio})
         canvas.save(survey / f"kasus_{index:02d}.png")
     with (survey / "kunci_jangan_bagikan.csv").open("w", encoding="utf-8", newline="") as file:
