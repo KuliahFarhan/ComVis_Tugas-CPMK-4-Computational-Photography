@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "input_size": [
+    512,
+    512
+  ],
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "torch": "2.5.1+cu124",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "device": "auto",
+  "timing": "median tiga inference setelah dua warm-up per metode; termasuk transfer tensor dan konversi output; tidak termasuk loading model, metrik dan penyimpanan",
+  "lpips": "AlexNet; crop persegi mask untuk regional",
+  "note": "Waktu proses bergantung pada perangkat dan beban sistem."
+}
