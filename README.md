@@ -42,7 +42,7 @@ Mask harus berukuran sama dengan gambar dan biner: hitam (0) untuk area diketahu
 
 Pustaka MAT dalam IOPaint biasanya memuat banyak model lain saat impor; pipeline memuat submodul MAT sebagai namespace agar dependensi model lain tidak ikut diperlukan. Bobot pretrained tidak dilatih ulang pada proyek ini.
 
-Di aplikasi Streamlit, unggah gambar dan buat mask persegi atau unggah mask biner. Pilih metode, atur radius Telea, lalu tekan tombol proses. Hasil dan zoom dapat ditinjau serta diunduh. Centang pilihan foto utuh hanya apabila gambar masukan memang ground truth; metrik regional saat ini mendukung mask persegi padat. Aplikasi dan CLI menggunakan pipeline yang sama.
+Di aplikasi Streamlit, unggah gambar dan buat mask persegi atau unggah mask biner. Pilih metode, atur radius Telea, lalu tekan tombol proses. Hasil dan zoom dapat ditinjau serta diunduh. Untuk metrik, pilih gambar masukan sebagai acuan hanya apabila benar-benar utuh, atau unggah foto acuan terpisah yang cocok; metrik regional saat ini mendukung mask persegi padat. Aplikasi dan CLI menggunakan pipeline yang sama.
 
 ## Eksperimen dan metrik
 

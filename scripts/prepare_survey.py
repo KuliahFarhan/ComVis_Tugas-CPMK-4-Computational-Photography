@@ -1,6 +1,7 @@
 """Siapkan gambar survei anonim dan kunci metode; tidak membuat jawaban."""
 import csv
 import random
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -44,6 +45,17 @@ def main():
         writer.writerows(key)
     with (survey / "template_jawaban.csv").open("w", encoding="utf-8", newline="") as file:
         csv.writer(file, lineterminator="\n").writerow(["responden_id"] + [f"kasus_{i:02d}" for i in range(1, len(CASES) + 1)])
+    instructions = ("Untuk setiap gambar kasus, pilih satu hasil A, B, atau C yang paling realistis dan menyatu dengan area sekitarnya. "
+                    "Input menunjukkan area hitam yang diisi. Catat satu jawaban untuk setiap kasus dan kirim kepada penyelenggara.\n")
+    with zipfile.ZipFile(survey / "untuk_responden.zip", "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        def add(name, content):
+            info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(info, content)
+        add("PETUNJUK.txt", instructions.encode("utf-8"))
+        for index in range(1, len(CASES) + 1):
+            name = f"kasus_{index:02d}.png"
+            add(name, (survey / name).read_bytes())
     print(f"{len(CASES)} kasus anonim, kunci, dan template tersimpan di {survey}")
 
 

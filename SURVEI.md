@@ -8,7 +8,7 @@ Untuk setiap kasus, lihat area hitam pada gambar input, kemudian pilih satu hasi
 
 Minta minimal lima orang yang benar-benar menilai. Gunakan ID anonim seperti R01, R02, dan seterusnya. Setiap responden memberikan satu pilihan A/B/C untuk masing-masing dari enam kasus. Catat jawaban sebenarnya di salinan `template_jawaban.csv`; jangan mengisi jawaban perkiraan.
 
-Bagikan hanya `kasus_01.png` sampai `kasus_06.png` dan instruksi di atas. **Jangan bagikan `kunci_jangan_bagikan.csv` sebelum penilaian selesai** karena berisi pemetaan label ke metode. Setelah semua jawaban terkumpul, gunakan kunci untuk menghitung jumlah suara per metode; jelaskan juga jumlah responden dan kasus. Karena setiap responden memberi enam suara, total suara adalah enam kali jumlah responden lengkap.
+Bagikan `untuk_responden.zip`, yang hanya berisi enam gambar dan petunjuk, atau bagikan gambar beserta instruksi secara terpisah. **Jangan bagikan `kunci_jangan_bagikan.csv` sebelum penilaian selesai** karena berisi pemetaan label ke metode. Setelah semua jawaban terkumpul, gunakan kunci untuk menghitung jumlah suara per metode; jelaskan juga jumlah responden dan kasus. Karena setiap responden memberi enam suara, total suara adalah enam kali jumlah responden lengkap.
 
 Data foto bersifat personal. Pastikan penerima survei memiliki akses yang sesuai dan hanya bagikan gambar yang diperlukan. Tidak perlu mengumpulkan nama atau data pribadi responden.
 

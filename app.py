@@ -60,7 +60,8 @@ def main():
         method = st.selectbox("Metode", ["Bandingkan semua", "Telea", "LaMa", "MAT"])
         radius = st.slider("Radius Telea (piksel)", 1, 15, 3)
         device = st.selectbox("Perangkat model deep", ["auto", "cuda", "cpu"])
-        ground_truth = st.checkbox("Gambar yang diunggah adalah foto utuh sebagai acuan")
+        ground_truth = st.radio("Acuan metrik", ["Tidak ada", "Gambar masukan adalah foto utuh", "Unggah foto acuan"])
+        reference_file = st.file_uploader("Foto acuan utuh", type=["png", "jpg", "jpeg"]) if ground_truth == "Unggah foto acuan" else None
 
     if mode == "Unggah mask" and mask_file is None:
         st.info("Unggah mask berukuran sama dengan gambar.")
@@ -82,11 +83,29 @@ def main():
     else:
         mask = square_mask(512, 512, ratio / 100, center=(cx / 100, cy / 100))
     image = np.asarray(original.resize((512, 512), Image.Resampling.LANCZOS))
+    reference = None
+    if ground_truth == "Gambar masukan adalah foto utuh":
+        reference = image
+    elif ground_truth == "Unggah foto acuan":
+        if reference_file is None:
+            st.info("Unggah foto acuan utuh untuk menghitung metrik.")
+            return
+        try:
+            reference_image = decode_image(reference_file.getvalue(), "RGB")
+        except Exception as exc:
+            st.error(f"Foto acuan tidak dapat dibaca: {exc}")
+            return
+        if reference_image.size != original.size:
+            st.error("Dimensi foto acuan harus sama dengan gambar masukan.")
+            return
+        reference = np.asarray(reference_image.resize((512, 512), Image.Resampling.LANCZOS))
     try:
         validate_mask(mask, image.shape[:2])
     except ValueError as exc:
         st.error(str(exc))
         return
+    if reference is not None and np.any(reference[mask == 0] != image[mask == 0]):
+        st.warning("Foto acuan berbeda dari masukan di luar mask. Pastikan keduanya benar-benar sepadan sebelum memakai metrik.")
     if original.width != original.height:
         st.warning("Gambar nonpersegi diubah menjadi 512 × 512 sehingga rasio aspek berubah.")
     preview = image.copy()
@@ -95,7 +114,7 @@ def main():
     a.image(preview, caption="Input yang dimask", use_container_width=True)
     b.image(mask, caption=f"Mask • luas aktual {(mask > 0).mean():.2%}", use_container_width=True)
 
-    signature = hashlib.sha256(image.tobytes() + mask.tobytes() + str((method, radius, device, ground_truth)).encode()).hexdigest()
+    signature = hashlib.sha256(image.tobytes() + mask.tobytes() + (reference.tobytes() if reference is not None else b"") + str((method, radius, device, ground_truth)).encode()).hexdigest()
     if st.button("Jalankan inpainting", type="primary"):
         outputs = {}
         selected = ["telea", "lama", "mat"] if method == "Bandingkan semua" else [method.lower()]
@@ -126,11 +145,11 @@ def main():
     columns = st.columns(len(outputs))
     for column, (name, (result, _, _)) in zip(columns, outputs.items()):
         column.image(result[y0:y1, x0:x1], caption=name.upper(), use_container_width=True)
-    if ground_truth:
+    if reference is not None:
         try:
             eval_device = "cuda" if any(row[2] == "cuda" for row in outputs.values()) else "cpu"
             evaluator = load_evaluator(eval_device)
-            metrics = [{"metode": name, **evaluator.evaluate(image, result, mask)} for name, (result, _, _) in outputs.items()]
+            metrics = [{"metode": name, **evaluator.evaluate(reference, result, mask)} for name, (result, _, _) in outputs.items()]
             st.subheader("Metrik terhadap foto utuh")
             st.dataframe(metrics, use_container_width=True, hide_index=True)
         except ValueError:

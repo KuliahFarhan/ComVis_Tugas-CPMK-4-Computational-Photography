@@ -19,6 +19,8 @@
 - Setup dependensi di environment Python 3.11 terpisah berhasil untuk impor PyTorch CUDA, OpenCV, Streamlit dan LPIPS. Uji pertama menggunakan `/tmp` dihentikan karena kapasitas sementara hampir penuh; environment uji dipindahkan ke penyimpanan WSL.
 - Eksperimen utama pada 14 foto, tiga rasio, dan tiga metode selesai menghasilkan 126 kombinasi. Pemeriksaan silang mengecek kelengkapan, mask, piksel di luar mask, PSNR, SSIM, dan median waktu. LPIPS dihitung ulang pada tiga hasil foto kerikil dengan mask 25% dan cocok. Penilaian subjektif dan analisis kasus gagal masih menunggu responden dan mahasiswa.
 - Setup ulang pada environment Python 3.11 terpisah diuji dengan satu foto dan sembilan kombinasi metode-mask: kesembilan file prediksi identik dan metrik cocok dalam toleransi 1e-5. Ini bukan uji ulang seluruh 14 foto.
+- Uji reproduksi lengkap di environment Python 3.11 terpisah pada semua 14 foto menghasilkan 126 prediksi dan 42 mask yang identik byte demi byte. Enam metrik pada 126 baris utama dan 70 baris ablation cocok; waktu tidak dibandingkan karena bergantung kondisi runtime.
 - Ablation Telea diperluas ke 14 foto untuk lima nilai radius pada mask 25% (70 kombinasi). Nilai metrik radius 3 pada 14 foto cocok dengan hasil Telea utama pada rasio yang sama. Grafik memperlihatkan rata-rata; interpretasi harus ditulis mahasiswa.
+- Aplikasi diperluas agar foto acuan dapat diunggah terpisah untuk metrik; tanpa acuan, pemrosesan tetap dapat dijalankan. Aplikasi memperingatkan jika acuan dan input berbeda di luar mask.
 
 Catat perkembangan berikutnya secara berkala, termasuk progres minggu 16 sesuai rubrik.

@@ -28,4 +28,4 @@ Metrik terhadap ground truth hanya bermakna jika gambar acuan utuh yang sesuai t
 - **Waktu:** hasil utama menggunakan median tiga inference setelah warm-up. Telea memakai CPU, sedangkan model deep dapat memakai GPU; loading bobot, evaluasi dan penyimpanan tidak termasuk.
 - **Ablation:** lima radius dibandingkan pada mask 25% yang sama untuk tiap foto; grafik menampilkan rata-rata seluruh foto. Interpretasi harus dibuat mahasiswa dari hasil.
 
-Pelajari dan jalankan sendiri alur serta kode ini sebelum demo. Hindari mengklaim hasil yang belum diperiksa atau menganggap satu model pasti unggul di semua gambar.
+Pelajari juga `METODE.md` untuk dasar arsitektur dan loss pada paper. Jalankan sendiri alur serta kode ini sebelum demo. Hindari mengklaim hasil yang belum diperiksa atau menganggap satu model pasti unggul di semua gambar.
