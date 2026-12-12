@@ -8,6 +8,8 @@ Kasus 2 dan 9 menggunakan foto kerikil yang sama dengan luas mask berbeda. Karen
 
 ## Instruksi untuk responden
 
+Dalam tugas ini, sebagian area pada setiap foto sengaja dihilangkan dengan ukuran 10%, 25%, atau 40% dari luas gambar. Bagian yang hilang kemudian diisi kembali menggunakan tiga metode berbeda.
+
 Untuk setiap kasus, lihat area hitam pada gambar input, kemudian pilih satu hasil (A, B, atau C) yang menurut Anda paling realistis dan menyatu dengan bagian di sekitarnya. Jawab berdasarkan tampilan gambar; Anda tidak perlu mengetahui nama metodenya.
 
 ## Membuat Google Form secara manual
