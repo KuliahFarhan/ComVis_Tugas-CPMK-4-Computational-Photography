@@ -10,17 +10,23 @@ from PIL import Image, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
-CASES = [("06", 10), ("12", 25), ("07", 40), ("08", 40), ("10", 25), ("11", 10)]
+CASES = [("06", 10), ("12", 25), ("07", 40), ("08", 40), ("10", 25), ("11", 10), ("04", 10), ("14", 25), ("13", 40)]
 
 
 def main():
     survey = RESULTS / "survey"
     survey.mkdir(parents=True, exist_ok=True)
+    template = survey / "template_jawaban.csv"
+    if template.exists():
+        with template.open(encoding="utf-8-sig", newline="") as file:
+            if any(any(cell.strip() for cell in row) for row in list(csv.reader(file))[1:]):
+                raise ValueError("Template berisi jawaban; pindahkan salinannya sebelum membuat ulang paket survei")
     key = []
-    # Enam permutasi yang mungkin digunakan satu kali agar setiap metode
-    # muncul dua kali pada tiap posisi A, B, dan C.
+    # Pertahankan enam urutan pertama; tiga urutan tambahan menyeimbangkan
+    # total menjadi tiga kemunculan setiap metode di tiap posisi A, B, dan C.
     orders = list(itertools.permutations(("telea", "lama", "mat")))
     random.Random(20261212).shuffle(orders)
+    orders.extend([("mat", "lama", "telea"), ("telea", "mat", "lama"), ("lama", "telea", "mat")])
     for index, (photo_id, ratio) in enumerate(CASES, 1):
         photos = list((ROOT / "data/raw").glob(f"{photo_id}_*_foto.jpg"))
         if len(photos) != 1:
@@ -47,7 +53,7 @@ def main():
         writer = csv.DictWriter(file, fieldnames=key[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(key)
-    with (survey / "template_jawaban.csv").open("w", encoding="utf-8", newline="") as file:
+    with template.open("w", encoding="utf-8", newline="") as file:
         csv.writer(file, lineterminator="\n").writerow(["responden_id"] + [f"kasus_{i:02d}" for i in range(1, len(CASES) + 1)])
     instructions = ("Untuk setiap gambar kasus, pilih satu hasil A, B, atau C yang paling realistis dan menyatu dengan area sekitarnya. "
                     "Input menunjukkan area hitam yang diisi. Catat satu jawaban untuk setiap kasus dan kirim kepada penyelenggara.\n")
