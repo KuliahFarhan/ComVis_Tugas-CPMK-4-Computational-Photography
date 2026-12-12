@@ -1,5 +1,6 @@
 """Siapkan gambar survei anonim dan kunci metode; tidak membuat jawaban."""
 import csv
+import itertools
 import random
 import zipfile
 from pathlib import Path
@@ -16,6 +17,10 @@ def main():
     survey = RESULTS / "survey"
     survey.mkdir(parents=True, exist_ok=True)
     key = []
+    # Enam permutasi yang mungkin digunakan satu kali agar setiap metode
+    # muncul dua kali pada tiap posisi A, B, dan C.
+    orders = list(itertools.permutations(("telea", "lama", "mat")))
+    random.Random(20261212).shuffle(orders)
     for index, (photo_id, ratio) in enumerate(CASES, 1):
         photos = list((ROOT / "data/raw").glob(f"{photo_id}_*_foto.jpg"))
         if len(photos) != 1:
@@ -26,8 +31,7 @@ def main():
         mask = np.asarray(Image.open(RESULTS / "masks" / f"{stem}.png").convert("L"))
         masked = ref.copy()
         masked[mask > 0] = 0
-        methods = ["telea", "lama", "mat"]
-        random.Random(20261212 + index).shuffle(methods)
+        methods = orders[index - 1]
         canvas = Image.new("RGB", (4 * 300, 330), "white")
         draw = ImageDraw.Draw(canvas)
         canvas.paste(Image.fromarray(masked).resize((300, 300)), (0, 30))

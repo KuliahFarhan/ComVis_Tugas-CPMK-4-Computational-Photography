@@ -1,6 +1,6 @@
 # Panduan penilaian subjektif
 
-Setelah eksperimen utama selesai, jalankan `python scripts/prepare_survey.py`. Skrip membuat enam gambar kasus di `results/survey/`. Setiap kasus menampilkan input dan tiga hasil berlabel A, B, C, dengan urutan metode yang diacak secara deterministik untuk tiap kasus.
+Setelah eksperimen utama selesai, jalankan `python scripts/prepare_survey.py`. Skrip membuat enam gambar kasus di `results/survey/`. Setiap kasus menampilkan input dan tiga hasil berlabel A, B, C. Enam kemungkinan urutan metode diacak secara deterministik dan digunakan masing-masing satu kali, sehingga setiap metode muncul dua kali pada tiap posisi.
 
 ## Instruksi untuk responden
 

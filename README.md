@@ -2,11 +2,11 @@
 
 Tugas individu Muhammad Farhan (NRP 5054241018), EA234503 Visi Komputer.
 
-Tiga digit terakhir NRP adalah 018: D1 genap menentukan Track I (inpainting), D2 mod 3 = 1 menentukan model deep inpainting kedua, dan D3 mod 3 = 0 menentukan mask persegi dengan luas 10%, 25%, dan 40%. Metode yang akan dibandingkan adalah Telea, LaMa pretrained, dan satu model deep inpainting lain yang masih akan dipilih.
+Tiga digit terakhir NRP adalah 018: D1 genap menentukan Track I (inpainting), D2 mod 3 = 1 menentukan model deep inpainting kedua, dan D3 mod 3 = 0 menentukan mask persegi dengan luas 10%, 25%, dan 40%. Metode yang dibandingkan adalah Telea, LaMa pretrained, dan MAT pretrained.
 
 ## Status
 
-Data awal dan hipotesis telah dicatat. Pipeline Telea, LaMa, dan MAT tersedia; eksperimen pada dataset personal belum dijalankan.
+Pipeline Telea, LaMa, dan MAT, aplikasi demo, serta hasil eksperimen pada 14 foto personal tersedia. Survei responden dan analisis mandiri mahasiswa masih perlu dilengkapi.
 
 ## Struktur awal
 
