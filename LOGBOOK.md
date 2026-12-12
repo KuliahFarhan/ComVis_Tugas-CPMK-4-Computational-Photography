@@ -10,5 +10,7 @@
 - Pemeriksaan awal: beberapa foto memiliki struktur yang dapat dijadikan kandidat mask besar; posisi mask belum dibuat. Kandidat tekstur pada kain dan meja perlu ditinjau saat menentukan mask; tambahan foto dengan tekstur lebih jelas dapat memperkuat dataset. Sebagian tahun pada kertas pendamping foto charger tertutup jari.
 - Keputusan berikutnya: tentukan kasus dan lokasi mask, periksa apakah dua kasus tekstur memadai, dan uji kompatibilitas model. Belum ada eksperimen atau hasil metrik.
 - Menyiapkan environment WSL Python 3.11 dan mengunduh bobot LaMa serta MAT dengan verifikasi checksum. Menguji Telea, LaMa, dan MAT pada gambar sintetis 512 × 512 untuk memeriksa operasi dan pelestarian piksel di luar mask; ini bukan eksperimen pada data personal. LaMa dan MAT dapat berjalan pada GPU RTX 3050 6 GB pada uji ini.
+- Menyiapkan evaluasi PSNR, SSIM, dan LPIPS beserta `run_all.py`, grid, zoom, dan grafik ablation. Pada uji metrik sintetis, gambar identik menghasilkan SSIM 1 dan LPIPS 0. Uji alur dengan satu gambar sintetis menghasilkan 9 prediksi dan 5 variasi radius; tidak disimpan sebagai hasil eksperimen personal. Bobot AlexNet untuk LPIPS diunduh pada penggunaan pertama.
+- Berikutnya: tentukan dan periksa posisi mask pada data personal, termasuk dua kasus bertekstur dan satu kasus struktur; setelah itu jalankan eksperimen utama dan analisis mandiri.
 
 Catat perkembangan berikutnya secara berkala, termasuk progres minggu 16 sesuai rubrik.

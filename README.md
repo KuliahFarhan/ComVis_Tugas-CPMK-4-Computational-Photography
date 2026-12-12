@@ -41,6 +41,16 @@ Mask harus berukuran sama dengan gambar dan biner: hitam (0) untuk area diketahu
 
 Pustaka MAT dalam IOPaint biasanya memuat banyak model lain saat impor; pipeline memuat submodul MAT sebagai namespace agar dependensi model lain tidak ikut diperlukan. Bobot pretrained tidak dilatih ulang pada proyek ini.
 
+## Eksperimen dan metrik
+
+Setelah setup, jalankan `python run_all.py` untuk memproses semua `*_foto.jpg` dalam `data/raw/`. Perintah membuat gambar hasil dan mask, grid serta zoom, tabel metrik per foto dan ringkasan, hasil ablation radius Telea 1/3/5/7/9, dan grafiknya di `results/`. Data, bobot, dan dependensi harus tersedia terlebih dahulu. Saat penggunaan pertama, LPIPS juga mengunduh bobot AlexNet melalui torchvision; lakukan ini sebelum demo offline. Untuk uji teknis saja, tersedia `--data-dir`, `--output`, dan `--limit`; pembatasan foto bukan eksperimen utama.
+
+Foto diperkecil menjadi 512 × 512, lalu setiap foto diproses dengan mask persegi sekitar 10%, 25%, dan 40% dari luas citra. Rasio aktual setelah pembulatan disimpan di tabel. Posisi mask dipilih dengan seed deterministik per foto dan dipakai bersama untuk ketiga metode; sebelum eksperimen, periksa apakah posisinya memenuhi kasus tekstur dan struktur yang diwajibkan. Seed PyTorch 42; implementasi MAT IOPaint menggunakan seed internal 240 untuk latent-nya.
+
+PSNR, SSIM dan LPIPS dihitung untuk seluruh gambar dan crop persegi mask. Metrik seluruh gambar dipengaruhi piksel di luar mask yang tetap sama, jadi hasil regional juga harus dilihat. Waktu proses mencakup inference dan transfer tensor terkait, tidak termasuk pemuatan model, metrik, atau penyimpanan. Telea menggunakan CPU sementara model deep dapat menggunakan GPU; perbedaan ini dicatat dan perlu dipertimbangkan saat membandingkan waktu. Hasil waktu bergantung pada perangkat dan beban sistem.
+
+Hasil survei responden, pemilihan tiga kasus gagal, dan interpretasi hasil dilakukan terpisah setelah eksperimen; `run_all.py` tidak membuat data responden atau analisis tersebut.
+
 ## Data awal
 
 Terdapat 11 foto utama dan 11 frame pendamping. File di `data/raw/` disalin tanpa mengubah isinya; nama file menggunakan nomor pasangan, subjek, dan jenis (`foto` atau `pendamping`). Identitas serta integritas file dapat diperiksa melalui manifest. Metadata EXIF tetap berada di file asli, termasuk informasi lokasi apabila tersedia; akses ke data perlu dikelola sesuai kebutuhan pengumpulan tugas.
