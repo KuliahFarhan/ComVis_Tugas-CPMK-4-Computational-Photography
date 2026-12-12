@@ -71,11 +71,12 @@ def main():
     models = {name: Inpainter(name, args.device, seed=42) for name in METHODS}
     eval_device = models["lama"].device
     evaluator = Evaluator(eval_device)
-    # Jalankan warm-up seragam agar inisialisasi CUDA tidak masuk waktu citra pertama.
+    # Warm-up sintetis di luar pengukuran mengurangi dampak inisialisasi.
     warm_image = np.full((512, 512, 3), 127, dtype=np.uint8)
     warm_mask = square_mask(512, 512, .25, center=(.5, .5))
     for model in models.values():
-        model.run(warm_image, warm_mask)
+        for _ in range(2):
+            model.run(warm_image, warm_mask)
     rows = []
     for path in files:
         with Image.open(path) as im:
@@ -88,9 +89,11 @@ def main():
             masked[mask > 0] = 0
             images, labels = [masked], ["Input"]
             for method, model in models.items():
-                prediction, seconds = model.run(reference, mask)
+                repetitions = [model.run(reference, mask) for _ in range(3)]
+                prediction = repetitions[-1][0]
+                seconds = float(np.median([item[1] for item in repetitions]))
                 Image.fromarray(prediction).save(output / "predictions" / f"{name}_{method}.png")
-                rows.append({"image": path.name, "ratio_target": ratio, "ratio_actual": float(np.mean(mask > 0)), "method": method, "device": model.device, "seconds": seconds, **evaluator.evaluate(reference, prediction, mask)})
+                rows.append({"image": path.name, "ratio_target": ratio, "ratio_actual": float(np.mean(mask > 0)), "method": method, "device": model.device, "seconds": seconds, **{f"seconds_run_{i + 1}": item[1] for i, item in enumerate(repetitions)}, **evaluator.evaluate(reference, prediction, mask)})
                 images.append(prediction)
                 labels.append(method)
                 print(name, method, f"{seconds:.3f}s", flush=True)
@@ -127,7 +130,7 @@ def main():
     fig.tight_layout()
     fig.savefig(output / "ablation" / "metrics.png", dpi=150)
     plt.close(fig)
-    info = {"seed": 42, "input_size": [512, 512], "platform": platform.platform(), "torch": torch.__version__, "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None, "device": args.device, "timing": "inference termasuk transfer tensor dan konversi output; tidak termasuk loading model, metrik dan penyimpanan", "lpips": "AlexNet; crop persegi mask untuk regional", "note": "Waktu proses bergantung pada perangkat dan beban sistem."}
+    info = {"seed": 42, "input_size": [512, 512], "platform": platform.platform(), "torch": torch.__version__, "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None, "device": args.device, "timing": "median tiga inference setelah dua warm-up per metode; termasuk transfer tensor dan konversi output; tidak termasuk loading model, metrik dan penyimpanan", "lpips": "AlexNet; crop persegi mask untuk regional", "note": "Waktu proses bergantung pada perangkat dan beban sistem."}
     (output / "tables" / "environment.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
 
 

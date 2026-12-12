@@ -21,3 +21,9 @@ id,subjek,jenis,path_rel_data,nama_file_asal,lebar_px,tinggi_px,merek_kamera,mod
 10,tas,pendamping,raw/10_tas_pendamping.jpg,frame pendamping foto tas.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:25:06,4421986,971f13cd83a7eb0b694d791dfbb049c27cac1da86f4ae16fe93a3869dc744245
 11,tumbler_notebook,foto,raw/11_tumbler_notebook_foto.jpg,foto tumbler + notebook.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:28:46,6805253,9caa7361a1f728aff6d7a38171aca8acff56b599ec4ed3c2c09d7076cd423cff
 11,tumbler_notebook,pendamping,raw/11_tumbler_notebook_pendamping.jpg,frame pendamping tumbler + notebook.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 14:28:57,6876749,472f5fd2ce63fc038d53b1e07d844cec08b6a8a47d9b140f278975bf33c4a7a8
+12,kerikil_batako,foto,raw/12_kerikil_batako_foto.jpg,IMG_20261212_152534725.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 15:25:35,8989115,823c6254e68a1ed1566c44caab0fc59855430e3d03aec3d979688e53164a67d4
+12,kerikil_batako,pendamping,raw/12_kerikil_batako_pendamping.jpg,IMG_20261212_152539587.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 15:25:39,8235014,8742ae4735ac9573493c6c85219d1e7678aad7bf5c505dd6cd4706b8174df4a5
+13,karpet,foto,raw/13_karpet_foto.jpg,IMG_20261212_152720296.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 15:27:20,8930417,0041c01ecb8ed1890c420bd014d319f01ecd43ba136f94c999186bd014c875dc
+13,karpet,pendamping,raw/13_karpet_pendamping.jpg,IMG_20261212_152726471.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 15:27:26,10129025,aa7e168e3fd9fc4b77e241006241a04c119e4beecd7d3502352bfafa0a6863b3
+14,kain_bermotif,foto,raw/14_kain_bermotif_foto.jpg,IMG_20261212_152735503.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 15:27:35,8297792,d0156c4df2978a81073849d1bc2ebc997484e5c7c286623e62fb4557a1440aa4
+14,kain_bermotif,pendamping,raw/14_kain_bermotif_pendamping.jpg,IMG_20261212_152739024.jpg,6144,6144,motorola,moto g45 5G,2026:12:12 15:27:39,7907199,19550747b6df7cb64dbf446baa05f69a303253d7683962e228ef5e2544933366
