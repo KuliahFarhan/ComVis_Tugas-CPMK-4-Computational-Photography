@@ -52,7 +52,7 @@ Foto diperkecil menjadi 512 × 512, lalu setiap foto diproses dengan mask perseg
 
 PSNR, SSIM dan LPIPS dihitung untuk seluruh gambar dan crop persegi mask. Metrik seluruh gambar dipengaruhi piksel di luar mask yang tetap sama, jadi hasil regional juga harus dilihat. Setiap metode diberi dua warm-up sintetis sebelum pengukuran. Waktu utama adalah median tiga kali inference dan mencakup transfer tensor terkait, tidak termasuk pemuatan model, metrik, atau penyimpanan. Telea menggunakan CPU sementara model deep dapat menggunakan GPU; perbedaan ini dicatat dan perlu dipertimbangkan saat membandingkan waktu. Hasil waktu bergantung pada perangkat dan beban sistem. Ablation radius menggunakan mask 25% pada semua foto; grafik menunjukkan rata-rata per radius. Waktu ablation dicatat satu kali per radius dan diperlakukan sebagai pengukuran eksploratif.
 
-Hasil survei responden, pemilihan tiga kasus gagal, dan interpretasi hasil dilakukan terpisah setelah eksperimen; `run_all.py` tidak membuat data responden atau analisis tersebut. Panduan survei ada di `SURVEI.md` dan lembar kerja analisis mandiri di `CATATAN_ANALISIS.md`. Pemeriksaan silang hasil dapat dijalankan dengan `python scripts/verify_results.py`.
+Hasil survei dari lima responden disimpan tanpa nama di `results/survey/jawaban_anonim.csv`. `run_all.py` menghitung ulang tabel suara jika file tersebut tersedia; perintah ini tidak membuat data responden. Pemilihan tiga kasus gagal dan interpretasi hasil dilakukan mandiri oleh mahasiswa di `CATATAN_ANALISIS.md`. Panduan survei ada di `SURVEI.md`; pemeriksaan silang hasil dapat dijalankan dengan `python scripts/verify_results.py`.
 
 ## Data awal
 

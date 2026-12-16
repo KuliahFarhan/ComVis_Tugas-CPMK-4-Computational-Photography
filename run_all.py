@@ -119,6 +119,10 @@ def main():
         from scripts import prepare_survey, preview_masks
         preview_masks.main()
         prepare_survey.main()
+        responses = output / "survey/jawaban_anonim.csv"
+        if responses.is_file():
+            from scripts.summarize_survey import summarize
+            summarize(responses, output / "survey/kunci_jangan_bagikan.csv", output / "survey/suara.csv")
 
 
 if __name__ == "__main__":

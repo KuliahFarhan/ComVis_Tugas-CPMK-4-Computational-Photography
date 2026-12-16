@@ -34,3 +34,9 @@
 - Aplikasi diperluas agar foto acuan dapat diunggah terpisah untuk metrik; tanpa acuan, pemrosesan tetap dapat dijalankan. Aplikasi memperingatkan jika acuan dan input berbeda di luar mask.
 
 Catat perkembangan berikutnya secara berkala, termasuk progres minggu 16 sesuai rubrik.
+
+## 16 Desember 2026
+
+- Mahasiswa memberikan file Excel jawaban Google Form. Terdapat lima respons dengan sembilan pilihan A/B/C lengkap; mahasiswa mengonfirmasi bahwa semua respons berasal dari responden sungguhan dan memakai isi gambar serta urutan A/B/C final.
+- Membuat salinan jawaban anonim berdasarkan urutan baris tanpa menyalin nama atau cap waktu. Menghitung suara total, per kasus, dan per rasio menggunakan kunci; hasil total dicek ulang langsung terhadap isi Excel. Hasil dan skrip tersimpan di `results/survey/` dan `scripts/summarize_survey.py`.
+- Berikutnya: mahasiswa meninjau hasil dan menulis perbandingan hipotesis dengan hasil serta minimal tiga kasus gagal secara mandiri sesuai ketentuan dosen.

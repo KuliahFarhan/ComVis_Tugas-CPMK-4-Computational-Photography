@@ -41,3 +41,11 @@ Bagikan `untuk_responden.zip`, yang hanya berisi sembilan gambar dan petunjuk, a
 Data foto bersifat personal. Pastikan penerima survei memiliki akses yang sesuai dan hanya bagikan gambar yang diperlukan. Tidak perlu mengumpulkan nama atau data pribadi responden.
 
 Setelah jawaban diisi dalam CSV, jalankan `python scripts/summarize_survey.py path/ke/jawaban.csv`. Skrip memeriksa minimal lima responden dengan ID unik dan jawaban lengkap, lalu membuat `results/survey/suara.csv`. Jangan menjalankan ini dengan data contoh sebagai hasil tugas.
+
+## Hasil yang terkumpul
+
+File jawaban Google Form yang diberikan mahasiswa memuat lima respons lengkap. Mahasiswa mengonfirmasi bahwa kelimanya responden sungguhan dan gambar serta posisi A/B/C sesuai dengan kunci survei final. Salinan jawaban tanpa nama dan cap waktu tersedia di `results/survey/jawaban_anonim.csv`; file Excel asli tetap di luar repo. ID R01–R05 hanya menunjukkan urutan baris dan bukan nama responden.
+
+Perhitungan berdasarkan kunci menghasilkan 45 suara: Telea 0, LaMa 28, dan MAT 17. Tabel `suara.csv`, `suara_per_kasus.csv`, dan `suara_per_rasio.csv` dapat dibuat ulang dari jawaban anonim dan kunci dengan perintah di atas. `python run_all.py` juga menghitung ulang ketiga tabel tersebut jika file jawaban anonim tersedia. Karena lima orang masing-masing menilai sembilan kasus terpilih, 45 suara bukan 45 responden independen dan hasil tidak mewakili seluruh dataset.
+
+Riwayat kerja menunjukkan label gambar diperbesar dan deskripsi survei diperjelas pada saat periode pengumpulan respons. Mahasiswa mengonfirmasi bahwa isi gambar dan posisi A/B/C sesuai untuk seluruh respons; waktu penerapan setiap perubahan di Form tidak dapat dipastikan hanya dari file Excel ini.
