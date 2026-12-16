@@ -4,7 +4,6 @@ Analisis kasus gagal dan perbandingan hipotesis sengaja dibiarkan untuk mahasisw
 """
 from collections import defaultdict
 import csv
-from io import BytesIO
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -12,13 +11,20 @@ from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
-from pptx.util import Inches, Pt
+from pptx.util import Inches as BaseInches, Pt as BasePt
+
+# Pertahankan proporsi desain pada template IF berukuran 20 × 11,25 inci.
+def Inches(value):
+    return BaseInches(value * 1.5)
+
+def Pt(value):
+    return BasePt(value * 1.5)
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = ROOT.parent
 OUT = ROOT / "presentasi"
 ASSETS = OUT / "assets"
-TEMPLATE = WORKSPACE / "Template-PPT-Laporan-Akhir-Penelitian-Dana-ITS-Dana-Dana-Unit-Kerja-Dana-Fakultas-Departemen-Unit-Kerja-1.pptx"
+TEMPLATE = WORKSPACE / "Template PPT IF.pptx"
 NAVY = RGBColor(25, 48, 89)
 BLUE = RGBColor(38, 83, 132)
 ORANGE = RGBColor(244, 157, 39)
@@ -70,12 +76,14 @@ def picture(slide, path, x, y, w, h):
 
 
 def add_slide(prs, bg, title, subtitle=""):
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
-    slide.shapes.add_picture(BytesIO(bg), 0, 0, width=prs.slide_width, height=prs.slide_height)
+    slide = prs.slides.add_slide(prs.slide_layouts[4])
+    for placeholder in list(slide.shapes):
+        placeholder._element.getparent().remove(placeholder._element)
+    box(slide, 0, 0, 3.05, 1.0, fill=WHITE, radius=False)
     text(slide, title, .73, .32, 9.1, .55, 27, NAVY, True)
     if subtitle:
         text(slide, subtitle, .76, .91, 10.7, .31, 12, MUTED)
-    text(slide, f"{len(prs.slides):02d}", 12.43, 7.12, .40, .22, 11, WHITE, True, PP_ALIGN.RIGHT)
+    text(slide, f"{len(prs.slides):02d}", 12.43, 7.12, .40, .22, 11, NAVY, True, PP_ALIGN.RIGHT)
     return slide
 
 
@@ -177,20 +185,22 @@ def table(slide, rows, x, y, widths, row_h, font=15):
 def make_deck():
     ASSETS.mkdir(parents=True, exist_ok=True)
     prs=Presentation(str(TEMPLATE))
-    cover=prs.slides[0].shapes[0].image.blob
-    common=prs.slides[3].shapes[0].image.blob
+    common=None
     while len(prs.slides._sldIdLst):
         slide_id=prs.slides._sldIdLst[0]
         prs.part.drop_rel(slide_id.rId)
         prs.slides._sldIdLst.remove(slide_id)
 
-    # 1 — cover from supplied ITS template.
-    s=prs.slides.add_slide(prs.slide_layouts[6]); s.shapes.add_picture(BytesIO(cover),0,0,width=prs.slide_width,height=prs.slide_height)
-    text(s,"TUGAS INDIVIDU • CPMK 4",.70,.28,7.8,.35,17,NAVY,True)
-    text(s,"COMPUTATIONAL\nPHOTOGRAPHY",.70,1.62,8.0,1.30,36,NAVY,True)
-    text(s,"Image Inpainting: Telea, LaMa, dan MAT",.72,3.15,7.65,.72,23,BLUE,True)
-    text(s,"Muhammad Farhan  |  5054241018",.72,5.56,7.6,.42,19,NAVY,True)
-    text(s,"EA234503 Visi Komputer  •  Anny Yuniarti\nInstitut Teknologi Sepuluh Nopember  |  2026",.72,6.22,7.9,.76,15,WHITE)
+    # 1 — cover menggunakan layout asli template IF.
+    s=prs.slides.add_slide(prs.slide_layouts[1])
+    for placeholder in list(s.shapes):
+        placeholder._element.getparent().remove(placeholder._element)
+    text(s,"TUGAS INDIVIDU • CPMK 4",.85,1.12,9,.40,18,BLUE,True)
+    text(s,"COMPUTATIONAL\nPHOTOGRAPHY",.85,1.73,10.5,1.40,35,NAVY,True)
+    text(s,"Image Inpainting: Telea, LaMa, dan MAT",.88,3.36,10.7,.55,23,BLUE,True)
+    text(s,"EA234503 • VISI KOMPUTER",3.95,4.20,5.42,.35,16,NAVY,True,PP_ALIGN.CENTER)
+    text(s,"Muhammad Farhan  |  5054241018",.90,5.30,10,.45,20,NAVY,True)
+    text(s,"Dosen: Anny Yuniarti\nInstitut Teknologi Sepuluh Nopember  |  2026",.90,5.95,10,.75,15,TEXT)
 
     # 2 — assignment.
     s=add_slide(prs,common,"Penugasan berdasarkan NRP","Tiga digit terakhir 018 menentukan track, metode, dan variasi eksperimen.")
@@ -217,8 +227,23 @@ def make_deck():
         text(s,body,1.70,y+.08,10.6,.64,17,TEXT)
     text(s,"Hipotesis adalah prediksi, bukan hasil eksperimen.",.85,6.35,10.8,.36,14,MUTED)
 
-    # 5 — theory.
-    s=add_slide(prs,common,"Tiga pendekatan inpainting","Model deep menggunakan bobot pretrained; tidak ada pelatihan ulang pada proyek ini.")
+    # Pengantar tiga metode, ditambahkan atas permintaan mahasiswa.
+    s=add_slide(prs,common,"Apa itu Telea, LaMa, dan MAT?","Ketiganya mengisi kembali area yang ditutup mask menggunakan informasi citra yang tersedia.")
+    methods_intro=[
+        ("TELEA", "Metode klasik", "Mengisi piksel dari tepi area hilang menuju bagian dalam dengan informasi piksel tetangga."),
+        ("LaMa", "Model deep learning", "Menggunakan Fast Fourier Convolution untuk memanfaatkan konteks citra yang luas dalam pengisian."),
+        ("MAT", "Model deep learning", "Menggunakan mask-aware attention untuk menghubungkan informasi dari area citra yang masih valid."),
+    ]
+    for i,(name,kind,description) in enumerate(methods_intro):
+        x=.80+i*4.02
+        box(s,x,1.60,3.75,3.35)
+        text(s,name,x+.20,1.88,3.35,.48,23,NAVY,True)
+        text(s,kind,x+.20,2.48,3.35,.36,14,BLUE,True)
+        text(s,description,x+.20,3.02,3.35,1.72,16,TEXT)
+    text(s,"Input yang sama → proses dengan tiga metode → bandingkan hasil restorasi.",.90,5.65,11.5,.72,17,NAVY,True,PP_ALIGN.CENTER)
+
+    # 6 — theory.
+    s=add_slide(prs,common,"Arsitektur dan loss model","Model deep menggunakan bobot pretrained; tidak ada pelatihan ulang pada proyek ini.")
     methods=[("TELEA","Klasik • OpenCV","Mengisi dari batas mask\nmenggunakan tetangga lokal.\nParameter: inpaintRadius."),("LaMa","Deep • FFC","Fast Fourier Convolution\nmembantu menangkap konteks\nluas pada citra."),("MAT","Deep • transformer","Mask-aware attention\nmemanfaatkan token yang\nmasih valid di sekitar area hilang.")]
     for i,(title,sub,body) in enumerate(methods):
         x=.77+i*4.04; box(s,x,1.55,3.75,2.75); text(s,title,x+.18,1.76,3.38,.46,23,NAVY,True); text(s,sub,x+.18,2.30,3.40,.3,13,BLUE,True); text(s,body,x+.18,2.74,3.38,1.25,16,TEXT)
@@ -226,7 +251,7 @@ def make_deck():
 
     # 6 — genuine Streamlit capture.
     s=add_slide(prs,common,"Pipeline dan aplikasi Streamlit","Satu pipeline dipakai oleh demo, aplikasi interaktif, dan eksperimen batch.")
-    picture(s,ASSETS/"streamlit_demo.png",.77,1.30,7.18,5.75)
+    picture(s,ASSETS/"streamlit_demo.png",.77,1.30,7.18,5.55)
     text(s,"1  Masukan gambar + mask",8.12,1.82,4.0,.45,17,NAVY,True)
     text(s,"2  Pilih Telea / LaMa / MAT",8.12,2.58,4.0,.45,17,NAVY,True)
     text(s,"3  Proses, lihat output + zoom",8.12,3.34,4.0,.45,17,NAVY,True)
@@ -244,7 +269,7 @@ def make_deck():
 
     # 8 — output montage.
     s=add_slide(prs,common,"Hasil kualitatif","Contoh aktual: input, tiga restorasi, dan foto asli sebagai ground truth.")
-    picture(s,make_visual_grid(),.73,1.35,11.83,5.80)
+    picture(s,make_visual_grid(),.73,1.35,11.83,5.45)
 
     # 9 — evidence, not interpretation.
     s=add_slide(prs,common,"Ablation radius Telea","14 foto • mask 25% • radius 1, 3, 5, 7, 9 piksel")

@@ -1,8 +1,8 @@
 # Draf presentasi CPMK 4
 
-`PPT_CPMK4_Image_Inpainting_Farhan_DRAFT.pptx` adalah draf 14 slide yang dapat diedit, dan PDF dengan nama yang sama adalah hasil ekspornya. Draf memakai latar dari template laporan penelitian ITS yang diberikan mahasiswa; instruksi tugas menyebut `IF_PPT_Template_1`, sehingga kesesuaian template perlu diperiksa dengan ketentuan kelas.
+`PPT_CPMK4_Image_Inpainting_Farhan_DRAFT.pptx` adalah draf 15 slide yang dapat diedit, dan PDF dengan nama yang sama adalah hasil ekspornya. Draf memakai layout dan identitas visual dari `Template PPT IF.pptx` yang diberikan mahasiswa. Slide 5 menjelaskan Telea, LaMa, dan MAT.
 
-Mahasiswa perlu mengisi sendiri bagian interpretasi ablation (slide 9), perbandingan hipotesis dan hasil (slide 10), analisis minimal tiga kasus gagal (slide 11–12), dan kesimpulan akhir (slide 14). Gambar pada slide 11–12 adalah contoh untuk ditinjau; mahasiswa boleh memilih hasil lain. Setelah mengedit PPTX, ekspor ulang PDF agar versinya sama.
+Mahasiswa perlu mengisi sendiri bagian interpretasi ablation (slide 10), perbandingan hipotesis dan hasil (slide 11), analisis minimal tiga kasus gagal (slide 12–13), dan kesimpulan akhir (slide 15). Gambar pada slide 12–13 adalah contoh untuk ditinjau; mahasiswa boleh memilih hasil lain. Setelah mengedit PPTX, ekspor ulang PDF agar versinya sama.
 
 Tangkapan layar di `assets/streamlit_demo.png` dibuat dari aplikasi lokal menggunakan foto kerikil dan mask 25%. Angka waktu pada tangkapan adalah satu kali demo, sedangkan tabel eksperimen memakai rata-rata median tiga inference per citra.
 
