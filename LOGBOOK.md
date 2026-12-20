@@ -33,7 +33,10 @@
 - Ablation Telea diperluas ke 14 foto untuk lima nilai radius pada mask 25% (70 kombinasi). Nilai metrik radius 3 pada 14 foto cocok dengan hasil Telea utama pada rasio yang sama. Grafik memperlihatkan rata-rata; interpretasi harus ditulis mahasiswa.
 - Aplikasi diperluas agar foto acuan dapat diunggah terpisah untuk metrik; tanpa acuan, pemrosesan tetap dapat dijalankan. Aplikasi memperingatkan jika acuan dan input berbeda di luar mask.
 
-Catat perkembangan berikutnya secara berkala, termasuk progres minggu 16 sesuai rubrik.
+## 13 Desember 2026
+
+- Menyebarkan Google Form penilaian subjektif berisi 9 kasus (masing-masing 3 kasus untuk mask 10%, 25%, dan 40% dengan posisi metode A/B/C teracak seimbang) kepada responden tanpa menyertakan nama metode maupun kunci jawaban.
+- Keputusan berikutnya: menunggu kelengkapan minimal 5 respons nyata sebelum merekap suara terhadap kunci.
 
 ## 16 Desember 2026
 
@@ -42,3 +45,15 @@ Catat perkembangan berikutnya secara berkala, termasuk progres minggu 16 sesuai 
 - Berikutnya: mahasiswa meninjau hasil dan menulis perbandingan hipotesis dengan hasil serta minimal tiga kasus gagal secara mandiri sesuai ketentuan dosen.
 - Menyusun draf presentasi 14 slide menggunakan template yang diberikan mahasiswa, tabel dan gambar eksperimen, hasil survei, dan tangkapan layar aplikasi Streamlit. Interpretasi ablation, perbandingan hipotesis, tiga kasus gagal, dan kesimpulan akhir disediakan sebagai bagian yang harus dilengkapi mahasiswa.
 - Mengganti desain draf dengan template PPT IF yang diberikan mahasiswa dan menambahkan satu slide pengantar Telea, LaMa, dan MAT; jumlah slide menjadi 15. Bagian analisis tetap untuk diisi sendiri.
+
+## 17 Desember 2026
+
+- Melakukan setup dan pengecekan aplikasi Streamlit (`app.py`) secara lokal sebagai persiapan demo interaktif untuk ketiga metode (Telea, LaMa, dan MAT).
+- Keputusan berikutnya: meninjau ulang seluruh metrik, grafik ablation, survei, dan gambar hasil zoom untuk menyusun analisis akhir.
+
+## 20 Desember 2026
+
+- Melakukan analisis ulang seluruh hasil eksperimen (126 kombinasi utama pada 14 foto, 70 kombinasi ablation radius Telea pada mask 25%, serta 45 suara survei dari 5 responden).
+- Melengkapi `CATATAN_ANALISIS.md` dengan interpretasi trade-off kualitas dan waktu komputasi $O(r^2)$ pada ablation radius Telea, evaluasi teknis hipotesis H1–H5 (termasuk *perception–distortion tradeoff* pada MAT dan perbedaan perilaku waktu CPU vs GPU), serta tiga kasus gagal yang seimbang mewakili ketiga metode: Telea (`12_kerikil_batako_foto.jpg` mask 25%), MAT (`14_kain_bermotif_foto.jpg` mask 25%), dan LaMa (`01_ac_foto.jpg` mask 40%).
+- Memperbarui Slide 10–14 pada `presentasi/PPT_CPMK4_Image_Inpainting_Farhan_DRAFT.pptx`, mengekspor ulang PDF agar sinkron, dan mengeluarkan `presentasi/build_presentation.py` dari tracking Git (ditambahkan ke `.gitignore`).
+- Keputusan berikutnya: uji coba demo pada foto dan mask *unseen* baru, menyiapkan penjelasan baris per baris satu fungsi inti untuk rekaman video (maks. 8 menit), serta finalisasi pengumpulan sebelum 23 Desember 2026.

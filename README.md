@@ -6,7 +6,7 @@ Tiga digit terakhir NRP adalah 018: D1 genap menentukan Track I (inpainting), D2
 
 ## Status
 
-Pipeline Telea, LaMa, dan MAT, aplikasi demo, hasil eksperimen pada 14 foto personal, dan hasil survei lima responden tersedia. Analisis mandiri mahasiswa masih perlu dilengkapi.
+Pipeline Telea, LaMa, dan MAT, aplikasi demo Streamlit/CLI, hasil eksperimen pada 14 foto personal, hasil survei lima responden, analisis eksperimen (`CATATAN_ANALISIS.md`), serta draf presentasi PPTX/PDF sudah tersedia. Tahap berikutnya adalah persiapan rekaman video (maks. 8 menit) dan latihan live demo input *unseen*.
 
 ## Struktur awal
 
