@@ -10,3 +10,4 @@ weights/
 *.pt
 *.ckpt
 *.safetensors
+presentasi/build_presentation.py
